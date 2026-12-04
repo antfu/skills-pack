@@ -8,11 +8,11 @@ Anthony's curated agent skills.
 
 A hand-picked set of [agent skills](https://agentskills.io) from across the ecosystem, declared in one npm package so a project gets all of them with a single install. 
 
-Powered by the [`skills` CLI](https://github.com/vercel-labs/skills) and [skills-npm](https://github.com/antfu/skills-npm).
+Powered by the [`skills` CLI](https://github.com/vercel-labs/skills).
 
 ## Setup
 
-Install the [`skills` CLI](https://github.com/vercel-labs/skills) and this pack as dev dependencies, then hook `skills experimental_sync` into your `prepare` script:
+Install the [`skills` CLI](https://github.com/vercel-labs/skills) and this pack as dev dependencies, then hook `skills sync` into your `prepare` script:
 
 ```bash
 pnpm i -D skills @antfu/skills
@@ -21,19 +21,19 @@ pnpm i -D skills @antfu/skills
 ```json
 {
   "scripts": {
-    "prepare": "skills experimental_sync -y"
+    "prepare": "skills sync -y"
   },
   "devDependencies": {
-    "skills": "^1.7.4",
+    "skills": "^1.10.1",
     "@antfu/skills": "^1.0.0"
   }
 }
 ```
 
-Then run `pnpm i` (or `pnpx skills experimental_sync -y`) for the first sync. From then on every install keeps the skills in sync.
+Then run `pnpm i` (or `pnpx skills sync -y`) for the first sync. From then on every install keeps the skills in sync.
 
 > [!NOTE]
-> `experimental_sync` is the successor of `skills-npm`, which is being merged into the `skills` CLI. Already using `skills-npm`? Run `npx skills-npm migrate` to switch over.
+> `skills sync` is now stable and is the recommended successor to [`skills-npm`](https://github.com/antfu/skills-npm), which has been merged into the `skills` CLI. Already using `skills-npm`? Run `npx skills-npm migrate` to switch over.
 
 What you get:
 
@@ -70,8 +70,10 @@ pnpx skills update
 | [antfu](https://github.com/antfu/skills/blob/HEAD/skills/antfu/SKILL.md) | Anthony Fu's opinionated tooling and conventions for JavaScript/TypeScript projects. | [antfu/skills](https://github.com/antfu/skills) |
 | [antfu-create-pr](https://github.com/antfu/skills/blob/HEAD/skills/antfu-create-pr/SKILL.md) | Create a reviewable GitHub pull request from the current branch with a Conventional Commits title, a concise evidence-based body, and before/after screenshots for UI changes. | [antfu/skills](https://github.com/antfu/skills) |
 | [antfu-issue-triage](https://github.com/antfu/skills/blob/HEAD/skills/antfu-issue-triage/SKILL.md) | Triage open issues and PRs of the current GitHub repo - find already-fixed, duplicate, and spam items, suggest labels, gauge demand from reactions and comments, then present a table of proposed actions and comments for confirmation before touching anything. | [antfu/skills](https://github.com/antfu/skills) |
-| [antfu-simplify](https://github.com/antfu/skills/blob/HEAD/skills/antfu-simplify/SKILL.md) | Simplify the changes of the current PR or working tree with an ablation study - remove each piece of the diff and keep only what is proven needed - so the result has just-right abstraction, minimal clean code, and stays robust and universal. | [antfu/skills](https://github.com/antfu/skills) |
 | [antfu-query](https://github.com/antfu/skills/blob/HEAD/skills/antfu-query/SKILL.md) | Interview the user relentlessly about a plan, decision, or idea until reaching a shared understanding, using the agent's interactive question tool (not plain text). | [antfu/skills](https://github.com/antfu/skills) |
+| [antfu-review](https://github.com/antfu/skills/blob/HEAD/skills/antfu-review/SKILL.md) | Review single or batched GitHub PRs in isolated worktrees - close spam or malicious PRs, approve first-time contributor CI, resolve merge conflicts, review high-level maintenance surface strictly, push clear fixes and simplifications, normalize the PR title, raise open questions to the user instead of commenting, and add a bot:reviewed label when ready. | [antfu/skills](https://github.com/antfu/skills) |
+| [antfu-simplify](https://github.com/antfu/skills/blob/HEAD/skills/antfu-simplify/SKILL.md) | Simplify the changes of the current PR or working tree with an ablation study - remove each piece of the diff and keep only what is proven needed - so the result has just-right abstraction, minimal clean code, and stays robust and universal. | [antfu/skills](https://github.com/antfu/skills) |
+| [antfu-upgrade-deps](https://github.com/antfu/skills/blob/HEAD/skills/antfu-upgrade-deps/SKILL.md) | Upgrade the dependencies of the current project with taze, migrate code for major versions by reading their changelogs, dedupe the lockfile, verify tests, lint, and typecheck, then open a PR. | [antfu/skills](https://github.com/antfu/skills) |
 
 ### Writing
 

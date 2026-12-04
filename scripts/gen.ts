@@ -24,12 +24,18 @@ interface UpstreamSkill {
 
 function splitSource(source: string) {
   const [owner, repo, ...rest] = source.split('/')
-  return { owner, repo, subpath: rest.join('/') }
+  return {
+    owner,
+    repo,
+    subpath: rest.join('/'),
+  }
 }
 
 function sourceCell(source: string) {
   const { owner, repo, subpath } = splitSource(source)
-  const url = `https://github.com/${owner}/${repo}${subpath ? `/tree/HEAD/${subpath}` : ''}`
+  const url = `https://github.com/${owner}/${repo}${subpath
+    ? `/tree/HEAD/${subpath}`
+    : ''}`
   return `[${owner}/${repo}](${url})`
 }
 
@@ -64,14 +70,18 @@ function parseRows(table: string): Row[] {
       continue
     const cells = line.slice(2, -2).split(/(?<!\\) \| /)
     // Older READMEs had a leading Category column; the per-category tables drop it.
-    const [category, skill, description, source] = cells.length === 4 ? cells : [heading, ...cells]
+    const [category, skill, description, source] = cells.length === 4
+      ? cells
+      : [heading, ...cells]
     rows.push({ category, skill, description, source })
   }
   return rows
 }
 
 function renderTable(rows: Row[]) {
-  const categories = [...new Set(rows.map(r => r.category))]
+  const categories = [
+    ...new Set(rows.map(r => r.category)),
+  ]
   return categories.map(category => [
     `### ${category}`,
     '',
@@ -98,7 +108,9 @@ async function github<T>(path: string): Promise<T> {
  * three levels under `skills/`.
  */
 function skillPaths(paths: string[], subpath: string) {
-  const prefix = subpath ? `${subpath}/` : ''
+  const prefix = subpath
+    ? `${subpath}/`
+    : ''
   if (paths.includes(`${prefix}SKILL.md`))
     return [`${prefix}SKILL.md`]
   const relative = paths
@@ -129,7 +141,9 @@ async function fetchUpstream(source: string): Promise<UpstreamSkill[]> {
     }
   }))
   // Same rule as the `skills` CLI: first skill per name wins.
-  return [...new Map(skills.toReversed().map(s => [s.name, s])).values()].toReversed()
+  return [
+    ...new Map(skills.toReversed().map(s => [s.name, s])).values(),
+  ].toReversed()
 }
 
 async function rowsFor(source: Source, existing: Map<string, Row>): Promise<Row[]> {
@@ -142,7 +156,9 @@ async function rowsFor(source: Source, existing: Map<string, Row>): Promise<Row[
   const wanted = source.skills
   const known = wanted
     ? wanted.map(reuse)
-    : [...existing.values()].filter(r => r.source === sourceCellText).map(r => reuse(skillName(r.skill)))
+    : [
+        ...existing.values(),
+      ].filter(r => r.source === sourceCellText).map(r => reuse(skillName(r.skill)))
 
   if (check) {
     const missing = wanted?.filter((_, i) => !known[i])
@@ -152,7 +168,10 @@ async function rowsFor(source: Source, existing: Map<string, Row>): Promise<Row[
   }
 
   const upstream = await fetchUpstream(source.source)
-  const byName = new Map(upstream.flatMap(s => [[s.name, s], [s.folder, s]] as const))
+  const byName = new Map(upstream.flatMap(s => [
+    [s.name, s],
+    [s.folder, s],
+  ] as const))
   const names = wanted ?? upstream.map(s => s.name).sort()
   return names.map((name) => {
     const found = byName.get(name)
@@ -179,7 +198,9 @@ async function sync(file: string, next: string) {
 
 const pkgFile = 'package.json'
 const pkg = JSON.parse(await readFile(pkgFile, 'utf8'))
-pkg.skills = sources.map(s => s.skills ? { source: s.source, skills: s.skills } : s.source)
+pkg.skills = sources.map(s => s.skills
+  ? { source: s.source, skills: s.skills }
+  : s.source)
 await sync(pkgFile, `${JSON.stringify(pkg, null, 2)}\n`)
 
 const readmeFile = 'README.md'
@@ -189,7 +210,10 @@ const end = readme.indexOf(END)
 if (start < START.length || end < 0)
   throw new Error(`${readmeFile} is missing ${START} / ${END} markers`)
 
-const existing = new Map(parseRows(readme.slice(start, end)).map(r => [skillName(r.skill), r]))
+const existing = new Map(parseRows(readme.slice(start, end)).map(r => [
+  skillName(r.skill),
+  r,
+]))
 const rows: Row[] = []
 for (const source of sources)
   rows.push(...await rowsFor(source, existing))

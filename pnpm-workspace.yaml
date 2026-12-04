@@ -3,7 +3,7 @@ catalogMode: prefer
 
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - eslint@10.14.0
+  - skills@1.10.1
 
 trustPolicy: no-downgrade
 
@@ -21,14 +21,14 @@ catalogs:
   cli:
     '@antfu/eslint-config': ^10.0.0
     bumpp: ^12.3.0
-    eslint: ^10.14.0
+    eslint: ^10.16.0
     eslint-plugin-slop: ^0.1.3
-    eslint-plugin-sonarjs: ^4.2.2
+    eslint-plugin-sonarjs: ^4.2.3
     nano-staged: ^1.0.2
     simple-git-hooks: ^2.14.0
-    skills: ^1.7.4
+    skills: ^1.10.1
     tsx: ^4.23.15
     typescript: ^6.0.3
     yaml: ^2.9.1
   types:
-    '@types/node': ^26.6.6
+    '@types/node': ^26.6.11

@@ -62,16 +62,20 @@
     },
     "shadcn/improve",
     "kucherenko/jscpd/skills/dry-refactoring",
+    "sorrycc/skills/skills/prune-tests",
     "AminBlg/SimpleEnglish",
     "cursor/plugins/pstack/skills/unslop",
     "ayghri/i-have-adhd",
+    "hardikpandya/stop-slop",
     {
       "source": "antfu/skills",
       "skills": [
         "antfu",
         "antfu-create-pr",
+        "antfu-dispatcher",
         "antfu-issue-triage",
         "antfu-query",
+        "antfu-repo-security",
         "antfu-review",
         "antfu-simplify",
         "antfu-upgrade-deps"
@@ -95,6 +99,7 @@
       ]
     },
     "anthropics/skills/skills/frontend-design",
+    "wshobson/agents/plugins/ui-design/skills/responsive-design",
     "vercel-labs/agent-browser"
   ],
   "devDependencies": {

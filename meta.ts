@@ -32,6 +32,10 @@ export const sources: Source[] = [
     category: 'Workflow',
   },
   {
+    source: 'sorrycc/skills/skills/prune-tests',
+    category: 'Workflow',
+  },
+  {
     source: 'AminBlg/SimpleEnglish',
     category: 'Writing',
   },
@@ -44,13 +48,19 @@ export const sources: Source[] = [
     category: 'Writing',
   },
   {
+    source: 'hardikpandya/stop-slop',
+    category: 'Writing',
+  },
+  {
     source: 'antfu/skills',
     category: 'Workflow',
     skills: [
       'antfu',
       'antfu-create-pr',
+      'antfu-dispatcher',
       'antfu-issue-triage',
       'antfu-query',
+      'antfu-repo-security',
       'antfu-review',
       'antfu-simplify',
       'antfu-upgrade-deps',
@@ -77,6 +87,10 @@ export const sources: Source[] = [
   },
   {
     source: 'anthropics/skills/skills/frontend-design',
+    category: 'Design',
+  },
+  {
+    source: 'wshobson/agents/plugins/ui-design/skills/responsive-design',
     category: 'Design',
   },
   {
